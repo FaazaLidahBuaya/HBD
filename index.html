@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Elmira — Selamat Ulang Tahun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Audio -->
+  <audio id="bg-music" src="assets/music.mp3" loop preload="auto"></audio>
+
+  <!-- Loading Screen (waits until all photos finish loading) -->
+  <div id="loading-screen" class="overlay-screen loading-screen" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-heart" aria-hidden="true">♥</div>
+      <p class="loading-title">Menyiapkan Kejutan Untukmu...</p>
+      <div class="loading-bar-track" aria-hidden="true">
+        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      </div>
+      <p id="loading-progress" class="loading-progress">Memuat kenangan (0%)</p>
+    </div>
+  </div>
+
+  <!-- Password Gate (before opening the envelope) -->
+  <div id="password-screen" class="overlay-screen password-screen is-hidden-screen" aria-hidden="true">
+    <form id="password-form" class="password-card" novalidate>
+      <div class="password-badge">Private Letter</div>
+      <h2 class="password-title">Sebelum Membuka Surat</h2>
+      <p class="password-subtitle">Masukkan kata sandi rahasia untuk Elmira</p>
+
+      <div class="password-input-wrap">
+        <input
+          id="password-input"
+          class="password-input"
+          type="password"
+          placeholder="Ketik kata sandi..."
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        />
+        <button
+          id="toggle-password-visibility"
+          class="password-eye"
+          type="button"
+          aria-label="Tampilkan atau sembunyikan kata sandi"
+        >
+          👁
+        </button>
+      </div>
+
+      <p id="password-error" class="password-error" role="alert"></p>
+
+      <button id="password-submit" class="password-submit" type="submit">
+        Masuk &amp; Lihat Surat ♥
+      </button>
+    </form>
+  </div>
+
+  <!-- Dark Fade Backdrop (active after envelope is pressed) -->
+  <div id="dark-backdrop" class="dark-backdrop" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Petals & Sparkles Canvas -->
+  <canvas id="petals-canvas" class="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Stage 1 & 2: Envelope & Opening Letter -->
+  <main id="envelope-stage" class="stage stage--active">
+    <div class="envelope-scene">
+      <p class="eyebrow">Sebuah Surat Kecil Untukmu</p>
+
+      <button
+        id="envelope-btn"
+        class="envelope-wrapper"
+        type="button"
+        aria-label="Buka surat ulang tahun untuk Elmira"
+      >
+        <div class="envelope">
+          <div class="envelope-back"></div>
+
+          <!-- Letter rising out of the envelope -->
+          <div class="letter-card" id="letter-card">
+            <div class="letter-inner">
+              <span class="letter-ornament">✿</span>
+              <p class="letter-kicker">17 Desember</p>
+              <h1 class="letter-title">
+                Selamat Ulang Tahun,<br />
+                <span class="name-highlight">Elmira</span>
+              </h1>
+              <p class="letter-subtitle">
+                Semoga hari ini seindah senyummu, dan setiap langkahmu selalu dipeluk kebahagiaan.
+              </p>
+              <div class="letter-divider"></div>
+              <p class="letter-sign">Dengan penuh cinta ♡</p>
+            </div>
+          </div>
+
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <div class="wax-seal" aria-hidden="true">
+            <span class="wax-seal-heart">♥</span>
+          </div>
+        </div>
+      </button>
+
+      <p id="tap-hint" class="tap-hint">
+        <span class="tap-dot"></span>
+        Ketuk surat untuk membukanya
+      </p>
+    </div>
+  </main>
+
+  <!-- Stage 3: Dark Memories Scene (16:9 Photo Strip Scrolling Left) -->
+  <section id="memories-stage" class="stage memories-stage" aria-hidden="true">
+    <div class="memories-content">
+      <header class="memories-header">
+        <span class="memories-badge">Our Memories</span>
+        <h2 class="memories-title">
+          Kepingan Kenangan Bersama <span>Elmira</span>
+        </h2>
+        <p class="memories-subtitle">
+          Dari tawa kecil yang tak terhitung sampai langkah yang kita tempuh berdua —
+          setiap foto ini adalah cerita favoritku bersamamu.
+        </p>
+      </header>
+
+      <div class="marquee-gallery" aria-label="Galeri kenangan Elmira">
+        <div class="marquee-viewport">
+          <div class="marquee-track marquee-track--1" id="marquee-track-1"></div>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-track marquee-track--2" id="marquee-track-2"></div>
+        </div>
+        <div class="marquee-viewport">
+          <div class="marquee-track marquee-track--3" id="marquee-track-3"></div>
+        </div>
+      </div>
+
+      <p class="memories-caption">
+        <span class="heart-pulse">♥</span>
+        Selamat ulang tahun, terima kasih sudah menjadi rumah paling hangat di setiap hariku.
+        <span class="heart-pulse">♥</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Floating Controls (Music & Replay) -->
+  <div class="floating-controls">
+    <button
+      id="music-toggle"
+      class="control-pill"
+      type="button"
+      aria-label="Putar atau jeda musik"
+      title="Musik: Shape of My Heart"
+    >
+      <span class="music-bars" id="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span id="music-label">Putar Musik</span>
+    </button>
+
+    <button
+      id="replay-btn"
+      class="control-pill control-pill--icon is-hidden"
+      type="button"
+      aria-label="Ulangi animasi surat"
+      title="Buka surat lagi"
+    >
+      ↺
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
